@@ -1,0 +1,60 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Setup Pandoc
+      run: sudo apt-get install -y pandoc
+
+    - name: Convert Markdown to HTML
+      run: |
+        # 创建输出目录
+        mkdir -p html
+
+        # 转换所有章节文件
+        for md_file in chapter*.md; do
+          if [ -f "$md_file" ]; then
+            html_file="html/$(basename "$md_file" .md).html"
+            title=$(head -n 1 "$md_file" | sed 's/^# //')
+            echo "Converting: $md_file -> $html_file"
+            pandoc "$md_file" \
+              --standalone \
+              --template="template.html" \
+              --metadata title="$title" \
+              --output "$html_file" \
+              --highlight-style=pygments
+          fi
+        done
+
+        # 转换 index.md
+        pandoc "index.md" \
+          --standalone \
+          --template="template.html" \
+          --metadata title="目录" \
+          --output "html/index.html" \
+          --highlight-style=pygments
+
+        # 转换 appendix.md
+        pandoc "appendix.md" \
+          --standalone \
+          --template="template.html" \
+          --metadata title="附录" \
+          --output "html/appendix.html" \
+          --highlight-style=pygments
+
+    - name: Deploy to GitHub Pages
+      uses: peaceiris/actions-gh-pages@v3
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: ./html
