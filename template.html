@@ -5,23 +5,21 @@
     <title>$title$</title>
     
     <!-- MathJax 数学公式渲染支持 -->
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\u0024', '\u0024'], ['\\(', '\\)']],
+        displayMath: [['\u0024\u0024', '\u0024\u0024'], ['\\[', '\\]']],
+        processEscapes: true,
+        processEnvironments: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+    </script>
     <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <script>
-        window.MathJax = {
-            tex: {
-                inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']],
-                processEscapes: true,
-                processEnvironments: true
-            },
-            options: {
-                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
-                ignoreHtmlClass: 'tex2jax_ignore',
-                processHtmlClass: 'tex2jax_process'
-            }
-        };
-    </script>
     
     <style>
         /* 基础排版 */
@@ -128,7 +126,7 @@
 
         /* 代码和ASCII图表 */
         code {
-            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
             background-color: #f8f9fa;
             padding: 3px 8px;
             border-radius: 4px;
@@ -142,7 +140,7 @@
             padding: 20px;
             border-radius: 8px;
             overflow-x: auto;
-            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
             font-size: 0.95em;
             line-height: 1.5;
             border-left: 4px solid #3498db;
