@@ -62,9 +62,10 @@ jobs:
                 --metadata title="$title" \
                 --output "$html_file" \
                 --highlight-style=pygments \
-                --from=markdown+tex_math_dollars; then
+                --from=markdown+tex_math_dollars \
+                --mathjax; then
                 echo "✅ Successfully converted $md_file"
-                ((chapter_count++))
+                chapter_count=$((chapter_count + 1))
               else
                 echo "❌ Failed to convert $md_file"
                 exit 1
@@ -81,7 +82,8 @@ jobs:
               --metadata title="目录" \
               --output "html/index.html" \
               --highlight-style=pygments \
-              --from=markdown+tex_math_dollars
+              --from=markdown+tex_math_dollars \
+              --mathjax
           else
             echo "⚠️ index.md not found, skipping..."
           fi
@@ -93,7 +95,8 @@ jobs:
               --metadata title="附录" \
               --output "html/appendix.html" \
               --highlight-style=pygments \
-              --from=markdown+tex_math_dollars
+              --from=markdown+tex_math_dollars \
+              --mathjax
           else
             echo "⚠️ appendix.md not found, skipping..."
           fi
