@@ -13,15 +13,16 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   // Sidebar search (simple filter)
   if(search && tree){
-    const items=[...tree.querySelectorAll('.tree-item')];
     const filter=()=>{
       const q=(search.value||'').toLowerCase().trim();
       let visible=0;
+      const items=[...tree.querySelectorAll('.tree-item')];
       items.forEach(it=>{
         const title=it.querySelector('.tree-title');
-        const match=title && title.textContent.toLowerCase().includes(q);
-        it.style.display=(!q||match)?'':'none';
-        if(!q||match) visible++;
+        const text=(title?title.textContent:'').toLowerCase();
+        const match=!q || text.includes(q);
+        it.style.display=match?'':'none';
+        if(match) visible++;
       });
       let msg=document.getElementById('no-search-results');
       if(q && visible===0){
@@ -55,6 +56,41 @@ document.addEventListener('DOMContentLoaded',()=>{
         li.appendChild(a);
         tree.appendChild(li);
       });
+
+      // 触发一次搜索过滤，确保初始输入也能生效
+      if(search && search.value){
+        const ev=new Event('input');
+        search.dispatchEvent(ev);
+      }
+
+      // 注入前后页导航
+      const main=document.querySelector('main.content');
+      if(main){
+        const idx=list.findIndex(it=>it.link===current);
+        if(idx!==-1){
+          const nav=document.createElement('nav');
+          nav.className='page-nav';
+          const prev=idx>0?list[idx-1]:null;
+          const next=idx<list.length-1?list[idx+1]:null;
+          if(prev){
+            const a=document.createElement('a');
+            a.className='nav-link prev';
+            a.href=prev.link;
+            a.textContent='← '+(prev.title||prev.link);
+            nav.appendChild(a);
+          }
+          if(next){
+            const a=document.createElement('a');
+            a.className='nav-link next';
+            a.href=next.link;
+            a.textContent=(next.title||next.link)+' →';
+            nav.appendChild(a);
+          }
+          if(nav.children.length){
+            main.appendChild(nav);
+          }
+        }
+      }
     }).catch(()=>{});
   }
 });

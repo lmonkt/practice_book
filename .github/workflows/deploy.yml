@@ -85,15 +85,32 @@ jobs:
           manifest_file="html/assets/manifest.json"
           echo "[" > "$manifest_file"
           first=1
-          for f in index.md chapter*.md appendix.md; do
+
+          # 添加 index（如果存在）
+          if [ -f "index.md" ]; then
+            title=$(head -n 1 index.md | sed 's/^# //' | sed 's/\r$//; s/\"/\\\"/g')
+            [ $first -eq 0 ] && echo "," >> "$manifest_file" || first=0
+            printf '  {"title": "%s", "link": "index.html"}' "${title}" >> "$manifest_file"
+          fi
+
+          # 自然数排序章节（chapter1, chapter2, ... chapter10）
+          for f in $(ls -1 chapter*.md 2>/dev/null | sort -V); do
             if [ -f "$f" ]; then
-              [ $first -eq 0 ] && echo "," >> "$manifest_file" || first=0
-              title=$(head -n 1 "$f" | sed 's/^# //' | sed 's/\r$//')
+              title=$(head -n 1 "$f" | sed 's/^# //' | sed 's/\r$//; s/\"/\\\"/g')
               name=$(basename "$f" .md)
               link="$name.html"
+              [ $first -eq 0 ] && echo "," >> "$manifest_file" || first=0
               printf '  {"title": "%s", "link": "%s"}' "${title}" "${link}" >> "$manifest_file"
             fi
           done
+
+          # 添加附录（如果存在）
+          if [ -f "appendix.md" ]; then
+            title=$(head -n 1 appendix.md | sed 's/^# //' | sed 's/\r$//; s/\"/\\\"/g')
+            [ $first -eq 0 ] && echo "," >> "$manifest_file" || first=0
+            printf '  {"title": "%s", "link": "appendix.html"}' "${title}" >> "$manifest_file"
+          fi
+
           echo "]" >> "$manifest_file"
 
           if [ -f "index.md" ]; then
