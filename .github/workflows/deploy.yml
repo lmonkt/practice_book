@@ -75,6 +75,27 @@ jobs:
 
           echo "📊 Converted $chapter_count chapter files"
 
+          # 复制静态资源到发布目录
+          mkdir -p html/assets
+          if [ -d "assets" ]; then
+            cp -r assets/* html/assets/
+          fi
+
+          # 生成侧边栏 manifest.json（供前端脚本构建目录树）
+          manifest_file="html/assets/manifest.json"
+          echo "[" > "$manifest_file"
+          first=1
+          for f in index.md chapter*.md appendix.md; do
+            if [ -f "$f" ]; then
+              [ $first -eq 0 ] && echo "," >> "$manifest_file" || first=0
+              title=$(head -n 1 "$f" | sed 's/^# //' | sed 's/\r$//')
+              name=$(basename "$f" .md)
+              link="$name.html"
+              printf '  {"title": "%s", "link": "%s"}' "${title}" "${link}" >> "$manifest_file"
+            fi
+          done
+          echo "]" >> "$manifest_file"
+
           if [ -f "index.md" ]; then
             pandoc "index.md" \
               --standalone \

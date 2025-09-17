@@ -236,6 +236,30 @@
     </style>
 </head>
 <body>
-$body$
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <!-- 将在构建时由manifest填充 -->
+                </nav>
+            </div>
+        </nav>
+        <main class="content">
+            $body$
+        </main>
+    </div>
+
+    <!-- 站点侧边栏与搜索脚本/样式（若存在则加载） -->
+    <link rel="stylesheet" href="assets/site.css">
+    <script src="assets/site.js" defer></script>
 </body>
 </html>
