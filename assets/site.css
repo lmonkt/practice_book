@@ -6,8 +6,8 @@
   --text-secondary: #4a5568;
   --text-muted: #718096;
   --bg-color: #fefefe;
-  --sidebar-bg: #2d3748;
-  --sidebar-bg-secondary: #4a5568;
+  --sidebar-bg: #f8f9fa;
+  --sidebar-bg-secondary: #e9ecef;
   --border-color: #e2e8f0;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.06);
@@ -39,7 +39,7 @@ body {
 .sidebar {
   width: 280px;
   background: var(--sidebar-bg);
-  border-right: 1px solid var(--border-color);
+  border-right: 2px solid var(--border-color);
   padding: 1.5rem;
   position: fixed;
   left: 0;
@@ -67,13 +67,13 @@ body {
   align-items: center;
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid #4a5568;
+  border-bottom: 2px solid var(--border-color);
 }
 
 .sidebar-header h3 {
-  color: #f7fafc;
+  color: var(--primary-color);
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: 700;
   margin: 0;
 }
 .sidebar-search {
@@ -84,22 +84,22 @@ body {
 #sidebar-search-input {
   width: 100%;
   padding: 0.75rem;
-  border: 1px solid #4a5568;
+  border: 2px solid var(--border-color);
   border-radius: var(--radius-sm);
-  background: #4a5568;
-  color: white;
+  background: white;
+  color: var(--text-color);
   font-size: 0.9rem;
   transition: all 0.2s ease;
 }
 
 #sidebar-search-input::placeholder {
-  color: #a0aec0;
+  color: var(--text-muted);
 }
 
 #sidebar-search-input:focus {
   outline: none;
-  border-color: #718096;
-  background: #2d3748;
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px rgba(74, 85, 104, 0.1);
 }
 .tree-nav {
   margin: 0;
@@ -117,23 +117,26 @@ body {
   gap: 0.75rem;
   padding: 0.75rem 1rem;
   border-radius: var(--radius-sm);
-  color: #e2e8f0;
+  color: var(--text-color);
   text-decoration: none;
-  font-weight: 400;
+  font-weight: 500;
   font-size: 0.9rem;
   transition: all 0.2s ease;
   margin-bottom: 0.25rem;
+  border: 1px solid transparent;
 }
 
 .tree-link:hover {
-  background: #4a5568;
-  color: white;
+  background: var(--sidebar-bg-secondary);
+  color: var(--primary-color);
+  border-color: var(--border-color);
 }
 
 .tree-item.active .tree-link {
-  background: #4a5568;
+  background: var(--primary-color);
   color: white;
-  font-weight: 500;
+  font-weight: 600;
+  border-color: var(--primary-color);
 }
 
 .tree-icon {
@@ -161,22 +164,25 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.875rem 1.25rem;
-  background: var(--secondary-color);
+  padding: 1rem 1.5rem;
+  background: var(--primary-color);
   color: white;
   text-decoration: none;
   border-radius: var(--radius-sm);
-  font-weight: 500;
-  font-size: 0.9rem;
+  font-weight: 600;
+  font-size: 0.95rem;
   transition: all 0.2s ease;
-  min-width: 120px;
+  min-width: 140px;
   justify-content: center;
-  border: 1px solid var(--border-color);
+  border: 2px solid var(--primary-color);
+  box-shadow: var(--shadow-sm);
 }
 
 .nav-link:hover {
-  background: var(--primary-color);
-  transform: translateY(-1px);
+  background: #0f1419;
+  border-color: #0f1419;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 /* 移除额外的箭头图标，因为已经在HTML中包含了 */
@@ -188,17 +194,19 @@ body {
   z-index: 1002;
   width: 50px;
   height: 50px;
-  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-  border: none;
-  border-radius: 50%;
+  background: var(--primary-color);
+  border: 2px solid var(--primary-color);
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
   transition: all 0.3s ease;
 }
 
 .sidebar-toggle:hover {
-  transform: scale(1.1);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  background: #0f1419;
+  border-color: #0f1419;
+  transform: scale(1.05);
+  box-shadow: var(--shadow-lg);
 }
 
 .sidebar-toggle span {
@@ -292,15 +300,15 @@ body {
   }
 }
 .no-results {
-  padding: 1.5rem;
+  padding: 1rem;
   text-align: center;
-  color: rgba(255, 255, 255, 0.8);
-  border: 2px dashed rgba(255, 255, 255, 0.3);
-  border-radius: var(--radius-lg);
+  color: var(--text-muted);
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-sm);
   margin-bottom: 1rem;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
+  background: var(--sidebar-bg-secondary);
   font-weight: 500;
+  font-size: 0.9rem;
 }
 
 /* 加载动画 */
@@ -427,15 +435,17 @@ body {
 
 /* 搜索高亮 */
 .search-highlight .tree-link {
-  background: rgba(255, 255, 255, 0.4) !important;
-  transform: translateX(12px) !important;
+  background: #fff3cd !important;
+  border-color: #ffc107 !important;
+  color: var(--primary-color) !important;
 }
 
 mark {
-  background: rgba(255, 255, 255, 0.6);
-  color: inherit;
+  background: #fff3cd;
+  color: var(--primary-color);
   padding: 0.1em 0.2em;
   border-radius: 2px;
+  font-weight: 600;
 }
 
 /* 图片模态框 */
