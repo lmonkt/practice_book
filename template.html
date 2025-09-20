@@ -158,12 +158,15 @@
             font-weight: 600;
         }
 
-        ul li {
-            position: relative;
-            list-style: none;
-        }
+        /* 恢复标准项目符号，避免破坏 Markdown 列表渲染 */
+        ul { list-style: disc; }
+        ol { list-style: decimal; }
+        ul ul { list-style: circle; }
+        ul ul ul { list-style: square; }
 
-        ul li::before {
+        /* 如需三角形项目符号，可在容器上添加 .fancy-bullets 类启用 */
+        .fancy-bullets ul li { position: relative; list-style: none; }
+        .fancy-bullets ul li::before {
             content: '▶';
             color: var(--secondary-color);
             font-size: 0.8em;

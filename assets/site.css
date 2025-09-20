@@ -164,24 +164,25 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 1rem 1.5rem;
-  background: var(--primary-color);
-  color: white;
+  padding: 0.875rem 1.25rem;
+  background: #ffffff;
+  color: var(--primary-color);
   text-decoration: none;
   border-radius: var(--radius-sm);
   font-weight: 600;
   font-size: 0.95rem;
   transition: all 0.2s ease;
-  min-width: 140px;
+  min-width: 160px;
   justify-content: center;
-  border: 2px solid var(--primary-color);
+  border: 2px solid var(--border-color);
   box-shadow: var(--shadow-sm);
 }
 
 .nav-link:hover {
-  background: #0f1419;
-  border-color: #0f1419;
-  transform: translateY(-2px);
+  background: var(--primary-color);
+  color: #ffffff;
+  border-color: var(--primary-color);
+  transform: translateY(-1px);
   box-shadow: var(--shadow-md);
 }
 
@@ -329,7 +330,7 @@ body {
 .scroll-indicator {
   position: fixed;
   top: 0;
-  left: 320px;
+  left: 280px;
   right: 0;
   height: 4px;
   background: rgba(52, 152, 219, 0.2);
@@ -516,6 +517,7 @@ mark {
 .nav-link span {
   font-weight: 600;
   font-size: 1rem;
+  white-space: nowrap;
 }
 
 .nav-link small {
